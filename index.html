@@ -12,14 +12,23 @@
 --sky-top:#05070f;--sky-mid:#0b1226;--sky-horizon:#131c3a;
 --glass:rgba(255,255,255,.07);--cloud:#e9edf4;--hill-far:#4a5568;--hill-mid:#333c4d;--hill-near:#1e2532;
 --text:#fff8ef;--text-soft:rgba(255,248,239,.85);--shadow:0 2px 40px rgba(0,0,0,.25);
---sun-x:50%;--sun-y:80%;--sun-size:120px;--moon-x:50%;--moon-y:20%;--moon-size:92px;--sun-warm:0;
+--sun-x:50%;--sun-y:80%;--sun-size:120px;--moon-x:50%;--moon-y:20%;--moon-size:92px;--sun-warm:0;--glow-a:rgba(255,190,120,.25);--glow-b:rgba(120,170,255,.18);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#05070f}
 body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
 .layer{position:fixed;inset:0;pointer-events:none}
 .sky{z-index:0;background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-mid) 42%,var(--sky-mid) 64%,var(--sky-horizon) 100%)}
-.grain{z-index:12;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.glow{z-index:2;background:radial-gradient(ellipse at 50% 112%,var(--glow-a) 0%,transparent 56%),radial-gradient(ellipse at 18% -8%,var(--glow-b) 0%,transparent 46%);filter:blur(18px)}
+.aurora{z-index:3;opacity:.22;mix-blend-mode:screen;filter:blur(28px);animation:auroraDrift 180s ease-in-out infinite alternate}
+.aurora::before,.aurora::after{content:"";position:absolute;inset:-30%}
+.aurora::before{background:radial-gradient(ellipse at 6% 22%,rgba(92,255,204,.5) 0%,transparent 42%),radial-gradient(ellipse at 94% 72%,rgba(150,120,255,.42) 0%,transparent 40%);animation:auroraSide 210s ease-in-out infinite alternate}
+.aurora::after{background:radial-gradient(ellipse at 50% -6%,rgba(120,190,255,.35) 0%,transparent 38%),radial-gradient(ellipse at 52% 108%,rgba(255,150,190,.3) 0%,transparent 36%);animation:auroraBand 240s ease-in-out infinite alternate}
+@keyframes auroraDrift{to{transform:translate3d(4%,-2%,0) rotate(2deg)}}
+@keyframes auroraSide{to{transform:translate3d(-6%,8%,0) scale(1.08)}}
+@keyframes auroraBand{to{transform:translate3d(5%,-5%,0) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.aurora,.aurora::before,.aurora::after{animation:none}}
+.grain{z-index:12;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .milkyway{z-index:13;opacity:.06;background:linear-gradient(118deg,transparent 32%,rgba(190,205,255,.9) 47%,rgba(255,220,190,.5) 53%,transparent 68%);filter:blur(38px);transform:rotate(-8deg) scale(1.3)}
 #stars,#rays{z-index:15;width:100%;height:100%}
 #rays{z-index:16;mix-blend-mode:screen;filter:blur(13px);-webkit-mask-image:radial-gradient(circle at var(--sun-x) var(--sun-y),#000 0%,#000 18%,transparent 78%);mask-image:radial-gradient(circle at var(--sun-x) var(--sun-y),#000 0%,#000 18%,transparent 78%)}
@@ -72,6 +81,11 @@ body.dev .dev-panel{display:block}
 .dedication em{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:1.1em;margin-left:.25em}
 @keyframes dedication{0%{opacity:0;transform:translate(-50%,-46%)}10%,70%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;visibility:hidden;transform:translate(-50%,-54%)}}
 @media(prefers-reduced-motion:reduce){.dedication{animation:none;opacity:0;visibility:hidden}}
+.quotes{z-index:18;overflow:hidden}
+.quote{position:absolute;max-width:min(260px,70vw);padding:10px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(12,16,32,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff8ef;font-family:"Fraunces",Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(.85rem,1.6vw,1.15rem);line-height:1.25;text-align:center;opacity:0;animation:quotePop 7s ease forwards}
+.quote.wink{font-family:"Manrope",system-ui,sans-serif;font-style:normal;font-weight:500;font-size:clamp(1.2rem,3vw,2rem);letter-spacing:.2em;padding:8px 14px}
+@keyframes quotePop{0%{opacity:0;transform:translate(-50%,-42%) scale(.96)}12%,72%{opacity:.82;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.quotes{display:none}}
 @media(max-width:520px){main{padding:5vw}.card{border-radius:26px;padding:1.25rem 1.4rem}.time{font-size:clamp(4.5rem,21vw,8rem)}.ampm{letter-spacing:.25em}.date{letter-spacing:.24em}.dev-panel{bottom:12px;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.cloud-layer{animation:none}#rays{display:none}}
 </style>
@@ -80,6 +94,8 @@ body.dev .dev-panel{display:block}
 <header class="sr-only"><h1>Sky Clock</h1></header>
 <nav class="sr-only" aria-label="Clock controls">Click the time to toggle 12 and 24 hour format. Press T for the time scrubber.</nav>
 <div class="layer sky" id="sky" aria-hidden="true"></div>
+<div class="layer glow" id="glow" aria-hidden="true"></div>
+<div class="layer aurora" id="aurora" aria-hidden="true"></div>
 <canvas class="layer" id="stars" aria-hidden="true"></canvas>
 <div class="layer milkyway" aria-hidden="true"></div>
 <canvas class="layer" id="rays" aria-hidden="true"></canvas>
@@ -88,13 +104,14 @@ body.dev .dev-panel{display:block}
 <div class="layer hills" aria-hidden="true"><svg class="hill far" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 190 Q180 90 340 165 T700 120 Q900 35 1120 130 T1440 100 V240 H0Z"/></svg><svg class="hill mid" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 160 Q200 70 420 145 Q650 215 880 105 Q1120 25 1440 130 V200 H0Z"/></svg><svg class="hill near" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 120 Q220 55 440 110 Q680 170 900 80 Q1140 15 1440 95 V160 H0Z"/></svg></div>
 <div class="layer grain" aria-hidden="true"></div>
 <div class="layer vignette" aria-hidden="true"></div>
-<div class="dedication" id="dedication" aria-live="polite">Made for Shreya Mukhija <em>wink</em></div>
+<div class="layer quotes" id="quotes" aria-hidden="true"></div>
+<div class="dedication" id="dedication" aria-live="polite">Made for Shreya Mukhija 😉</div>
 <main><section class="card" id="card" aria-label="Current time and date">
 <button class="time" id="time" type="button" aria-pressed="false" aria-label="Time, click to toggle 12 and 24 hour format">
 <span class="time-main" id="main"><span class="digit" id="h1">0</span><span class="digit" id="h2">0</span><span class="colon">:</span><span class="digit" id="m1">0</span><span class="digit" id="m2">0</span></span>
 <span class="aside"><span class="sec"><span class="digit" id="s1">0</span><span class="digit" id="s2">0</span></span><span class="ampm" id="ampm">AM</span></span>
 </button>
-<div class="greeting" id="greeting" aria-live="polite"><span class="active">Good night</span></div>
+<div class="greeting" id="greeting" aria-live="polite"><span class="active">Good night, Shreya</span></div>
 <div class="date" id="date">Sunday, November 29</div>
 </section></main>
 <div class="dev-panel" id="panel" role="group" aria-label="Time scrubber"><div class="row"><label for="scrub">Time</label><input id="scrub" type="range" min="0" max="1440" step="1" value="0" /><output id="out">00:00</output></div><div class="row" id="presets"></div></div>
@@ -117,8 +134,9 @@ const hex=(s)=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const css=(c)=>`rgb(${c[0]} ${c[1]} ${c[2]})`;
 function skyAt(m){const k=CONFIG.keys;if(m<=k[0].m)return k[0];if(m>=k[k.length-1].m)return k[k.length-1];for(let i=0;i<k.length-1;i++){if(m>=k[i].m&&m<=k[i+1].m){const a=k[i],b=k[i+1],t=(m-a.m)/(b.m-a.m);return{n:t<.5?a.n:b.n,top:css(mix(hex(a.top),hex(b.top),t)),mid:css(mix(hex(a.mid),hex(b.mid),t)),h:css(mix(hex(a.h),hex(b.h),t))}}}}
-function greetingFor(h){if(h>=5&&h<12)return"Good morning";if(h>=12&&h<17)return"Good afternoon";if(h>=17&&h<21)return"Good evening";return"Good night"}
-let forced=null,scrubOverride=null,hour24=false,rafId=0,lastGreet="Good night",nextShoot=30000,shooters=[],stars=[];
+function greetingFor(h){if(h>=5&&h<12)return"Good morning, Shreya";if(h>=12&&h<17)return"Good afternoon, Shreya";if(h>=17&&h<21)return"Good evening, Shreya";return"Good night, Shreya"}
+let forced=null,scrubOverride=null,hour24=false,rafId=0,lastGreet="Good night, Shreya",nextShoot=30000,shooters=[],stars=[];
+const QUOTES=["You make ordinary days feel golden.","Some people are sunshine with better timing.","If smiling were a sport, you would win.","A little magic looks good on you.","Tonight owes its glow to you.","Good things keep finding you.","Stay soft, stay bright, stay you."];
 const q=new URLSearchParams(location.search).get('t');if(q&&/^\d{1,2}:\d{2}$/.test(q)){const[a,b]=q.split(':').map(Number);if(a<24&&b<60)forced=a*60+b}
 function activeMinutes(){return scrubOverride??forced}
 function now(){const f=activeMinutes();if(f!==null){const d=new Date();d.setHours(0,0,0,0);d.setMinutes(f);return d}return new Date()}
@@ -127,12 +145,13 @@ function renderClock(d){const h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(),h
 function lunar(){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);let p=((Date.now()-ref)/86400000)%syn;p=(p+syn)%syn/syn;return p}
 function drawMoon(){const size=220;moonC.width=moonC.height=size;moonC.style.width=moonC.style.height='100%';const c=moonC.getContext('2d'),r=size/2;c.clearRect(0,0,size,size);const g=c.createRadialGradient(r*.72,r*.62,4,r,r,r*.9);g.addColorStop(0,'#fffdf4');g.addColorStop(.65,'#dfe6f2');g.addColorStop(1,'#9fadc4');c.fillStyle=g;c.beginPath();c.arc(r,r,r*.88,0,Math.PI*2);c.fill();c.globalAlpha=.22;[[.38,.44,.17],[.62,.35,.11],[.55,.7,.14],[.3,.62,.09]].forEach(([x,y,rad])=>{const q=c.createRadialGradient(r+r*x*.5,r+r*y*.5,1,r+r*x,r+r*y,r*rad);q.addColorStop(0,'#8793a8');q.addColorStop(1,'rgba(135,147,168,0)');c.fillStyle=q;c.beginPath();c.arc(r+r*x,r+r*y,r*rad,0,Math.PI*2);c.fill()});c.globalAlpha=1;const p=lunar(),lit=Math.cos(p*Math.PI*2);c.save();c.beginPath();c.arc(r,r,r*.88,0,Math.PI*2);c.clip();c.fillStyle='rgba(8,12,24,.93)';if(lit>=0){c.beginPath();c.ellipse(r+Math.cos(p*Math.PI*2)*r*.55,r,r*(1-lit)*.62,r*.88,0,0,Math.PI*2);c.fill()}else{c.fillRect(0,0,size,size);c.globalCompositeOperation='destination-out';c.beginPath();c.ellipse(r-Math.cos(p*Math.PI*2)*r*.55,r,r*(1+lit)*.62,r*.88,0,0,Math.PI*2);c.fill()}c.restore()}
 function placeBody(el,h,size,rising,setting){const t=el===sun?clamp((h-6)/12):((h+6)%12)/12;const w=innerWidth,hh=innerHeight,horizon=hh*.82,arc=hh*.64-size;const x=w*t,y=horizon-size/2-arc*Math.sin(Math.PI*t);el.style.left=`${x}px`;el.style.top=`${y}px`;el.style.opacity=String(clamp((h-rising)/.35)*clamp((setting-h)/.35))}
-function paintSky(h,m){const s=skyAt(m),d=h>=6&&h<18;const day=d?1:0,night=1-day;sky.style.background=`linear-gradient(to bottom,${s.top} 0%,${s.mid} 42%,${s.mid} 66%,${s.h} 100%)`;root.style.setProperty('--glass',d?'rgba(15,20,45,.42)':'rgba(255,255,255,.07)');const cc=d?[232,240,248]:[72,86,126];root.style.setProperty('--cloud',css(cc.map((v,i)=>Math.round(v*(1-night*.6)))));root.style.setProperty('--hill-far',d?'#6d7890':'#28324c');root.style.setProperty('--hill-mid',d?'#46536b':'#1b2438');root.style.setProperty('--hill-near',d?'#26324a':'#101728');const sunSize=Math.max(72,Math.min(180,innerWidth*.09));root.style.setProperty('--sun-size',sunSize+'px');const moonSize=Math.max(64,Math.min(130,innerWidth*.07));root.style.setProperty('--moon-size',moonSize+'px');placeBody(sun,h,sunSize,6,18);placeBody(moon,h,moonSize,18,30);const st=sun.getBoundingClientRect();root.style.setProperty('--sun-x',`${st.left+st.width/2}px`);root.style.setProperty('--sun-y',`${st.top+st.height/2}px`);const mo=moon.getBoundingClientRect();root.style.setProperty('--moon-x',`${mo.left+mo.width/2}px`);root.style.setProperty('--moon-y',`${mo.top+mo.height/2}px`);const t=h<12?(h+12)/12:(h-12)/12;root.style.setProperty('--sun-warm',String(1-Math.sin(Math.PI*t)));return{night:1-clamp(smooth(5,6.35,h)-smooth(17.65,18.8,h)),h,sunX:st.left+st.width/2,sunY:st.top+st.height/2}}
+function paintSky(h,m){const s=skyAt(m),d=h>=6&&h<18;const day=d?1:0,night=1-day;sky.style.background=`linear-gradient(to bottom,${s.top} 0%,${s.mid} 42%,${s.mid} 66%,${s.h} 100%)`;root.style.setProperty('--glass',d?'rgba(15,20,45,.42)':'rgba(255,255,255,.07)');const cc=d?[232,240,248]:[72,86,126];root.style.setProperty('--cloud',css(cc.map((v,i)=>Math.round(v*(1-night*.6)))));root.style.setProperty('--hill-far',d?'#6d7890':'#28324c');root.style.setProperty('--hill-mid',d?'#46536b':'#1b2438');root.style.setProperty('--hill-near',d?'#26324a':'#101728');root.style.setProperty('--glow-a',d?'rgba(255,196,128,.30)':'rgba(88,116,190,.18)');root.style.setProperty('--glow-b',d?'rgba(120,180,255,.16)':'rgba(120,150,255,.13)');const sunSize=Math.max(72,Math.min(180,innerWidth*.09));root.style.setProperty('--sun-size',sunSize+'px');const moonSize=Math.max(64,Math.min(130,innerWidth*.07));root.style.setProperty('--moon-size',moonSize+'px');placeBody(sun,h,sunSize,6,18);placeBody(moon,h,moonSize,18,30);const st=sun.getBoundingClientRect();root.style.setProperty('--sun-x',`${st.left+st.width/2}px`);root.style.setProperty('--sun-y',`${st.top+st.height/2}px`);const mo=moon.getBoundingClientRect();root.style.setProperty('--moon-x',`${mo.left+mo.width/2}px`);root.style.setProperty('--moon-y',`${mo.top+mo.height/2}px`);const t=h<12?(h+12)/12:(h-12)/12;root.style.setProperty('--sun-warm',String(1-Math.sin(Math.PI*t)));return{night:1-clamp(smooth(5,6.35,h)-smooth(17.65,18.8,h)),h,sunX:st.left+st.width/2,sunY:st.top+st.height/2}}
 function sizeCanvas(c){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
 function buildStars(){const w=innerWidth,h=innerHeight;stars=Array.from({length:250},()=>({x:Math.random()*w,y:Math.random()*h*.82,r:.5+Math.random()*1.5,c:Math.random()<.18?'255,214,170':Math.random()<.5?'210,226,255':'255,255,255',b:.35+Math.random()*.65,p:Math.random()*6.283,s:.4+Math.random()*1.6}))}
 function drawStars(ts,night){const c=starsC.getContext('2d'),w=innerWidth,h=innerHeight;c.clearRect(0,0,w,h);c.globalCompositeOperation='screen';stars.forEach(s=>{const tw=.45+.55*Math.sin(ts*.001*s.s+s.p),a=clamp(night*s.b*tw);c.fillStyle=`rgba(${s.c},${a})`;c.beginPath();c.arc(s.x,s.y,s.r,0,6.283);c.fill()});shooters=shooters.filter(o=>{o.life+=1;const x=o.x+o.life*o.vx,y=o.y+o.life*o.vy,a=clamp(1-o.life/70)*night;if(a<=0)return false;const g=c.createLinearGradient(x,y,x-o.vx*16,y-o.vy*16);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=g;c.lineWidth=1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-o.vx*16,y-o.vy*16);c.stroke();return o.life<70});c.globalCompositeOperation='source-over'}
 function drawRays(ts,h,x,y){const c=raysC.getContext('2d'),w=innerWidth,d=innerHeight;c.clearRect(0,0,w,d);let strength=0;if(h>=6&&h<18){const t=h<12?(h+12)/12:(h-12)/12;strength=(.35+.65*(1-Math.sin(Math.PI*t)))*clamp((h-6)/.4)*clamp((18-h)/.4)}if(strength<=.01)return;const shimmer=reduce?0:.035*Math.sin(ts/30000*6.283),breathe=reduce?1:.88+.12*Math.sin(ts/5000),R=Math.hypot(w,d),alpha=Math.min(.25,.22*strength*breathe);c.save();c.globalCompositeOperation='screen';c.filter='blur(13px)';c.beginPath();c.rect(0,0,w,d);c.clip();for(let i=0;i<14;i++){const a=-Math.PI+(i/14)*Math.PI*2+shimmer+Math.sin(i*7.1)*.12,wd=.028+((i*5)%7)*.006,rad=c.createRadialGradient(x,y,0,x,y,R);rad.addColorStop(0,`rgba(255,236,198,${alpha})`);rad.addColorStop(.45,`rgba(255,214,160,${alpha*.5})`);rad.addColorStop(1,'rgba(255,200,140,0)');c.fillStyle=rad;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a-wd)*R,y+Math.sin(a-wd)*R);c.lineTo(x+Math.cos(a+wd)*R,y+Math.sin(a+wd)*R);c.closePath();c.fill()}c.restore()}
 function tick(ts){const d=now(),h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600,m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;renderClock(d);const st=paintSky(h,m);drawStars(ts,st.night);drawRays(ts,h,st.sunX,st.sunY);if(!reduce&&st.night>.5&&ts>nextShoot){shooters.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.5,vx:5+Math.random()*4,vy:2+Math.random()*3,life:0});nextShoot=ts+30000+Math.random()*30000}rafId=raf(tick)}
+function popQuote(){if(reduce)return;const box=document.getElementById('quotes'),el=document.createElement('div'),wink=Math.random()<.32;el.className='quote'+(wink?' wink':'');el.textContent=wink?'😉':QUOTES[Math.floor(Math.random()*QUOTES.length)];el.style.left=(10+Math.random()*80)+'%';el.style.top=(12+Math.random()*68)+'%';box.appendChild(el);setTimeout(()=>el.remove(),7200);setTimeout(popQuote,11000+Math.random()*12000)}
 function resize(){sizeCanvas(starsC);sizeCanvas(raysC);buildStars();drawMoon()}
 function togglePanel(){document.body.classList.toggle('dev');panel.setAttribute('aria-hidden',String(!document.body.classList.contains('dev')))}
 timeBtn.addEventListener('click',()=>{hour24=!hour24;renderClock(now())});
@@ -141,8 +160,8 @@ scrub.addEventListener('input',()=>{scrubOverride=Number(scrub.value);out.textCo
 const presetBox=document.getElementById('presets');CONFIG.presets.forEach(p=>{const[label,t]=p.split(' '),b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{scrubOverride=Number(t.slice(0,2))*60+Number(t.slice(3));scrub.value=scrubOverride;out.textContent=t});presetBox.appendChild(b)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(rafId);rafId=0}else if(!rafId)rafId=raf(tick)});
 addEventListener('resize',resize);resize();drawMoon();if(forced!==null){scrub.value=forced;out.textContent=String(Math.floor(forced/60)).padStart(2,'0')+':'+String(forced%60).padStart(2,'0')}
-console.assert(greetingFor(4.98)==='Good night'&&greetingFor(5)==='Good morning'&&greetingFor(11.99)==='Good morning'&&greetingFor(12)==='Good afternoon'&&greetingFor(16.99)==='Good afternoon'&&greetingFor(17)==='Good evening'&&greetingFor(20.99)==='Good evening'&&greetingFor(21)==='Good night');
-window.__skyClock={skyAt,greetingFor,lunar,now};rafId=raf(tick);
+console.assert(greetingFor(4.98)==='Good night, Shreya'&&greetingFor(5)==='Good morning, Shreya'&&greetingFor(11.99)==='Good morning, Shreya'&&greetingFor(12)==='Good afternoon, Shreya'&&greetingFor(16.99)==='Good afternoon, Shreya'&&greetingFor(17)==='Good evening, Shreya'&&greetingFor(20.99)==='Good evening, Shreya'&&greetingFor(21)==='Good night, Shreya');
+window.__skyClock={skyAt,greetingFor,lunar,now};rafId=raf(tick);setTimeout(popQuote,5000);
 })();
 </script>
 </body>

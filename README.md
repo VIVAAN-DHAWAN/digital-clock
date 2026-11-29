@@ -2,7 +2,7 @@
 
 A single-file, responsive sky clock that follows your local time. It includes a drifting cloud layer, hills, sun and moon arcs, twinkling stars, soft god rays, a frosted glass card, and a hidden time scrubber.
 
-Made for Shreya Mukhija *wink*.
+Made for Shreya Mukhija 😉
 
 Open `index.html` directly, or visit the GitHub Pages URL for this repository.
 
