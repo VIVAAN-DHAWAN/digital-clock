@@ -57,6 +57,15 @@ main{z-index:60;position:fixed;inset:0;display:grid;place-items:center;padding:4
 @keyframes cardIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 header,nav,footer{position:fixed;pointer-events:none}
+.loader{z-index:100;position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(to bottom,#070a16,#121a35 60%,#1d2748);opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
+.loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-card{width:min(560px,88vw);padding:clamp(1.5rem,4vw,3rem);border-radius:32px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 80px rgba(0,0,0,.25)}
+.sk{border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.06) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.sk-time{width:78%;height:clamp(64px,14vw,140px);margin:0 auto 22px}
+.sk-greet{width:38%;height:22px;margin:0 auto 18px}
+.sk-date{width:56%;height:12px;margin:0 auto}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
 .time{display:inline-flex;align-items:flex-end;gap:.42em;border:0;padding:0;margin:0;background:none;color:inherit;cursor:pointer;font-family:"Fraunces",Georgia,serif;font-weight:300;font-optical-sizing:none;font-variation-settings:"opsz" 144,"SOFT" 100;font-size:clamp(6rem,18vw,16rem);line-height:.86;letter-spacing:-.035em;text-shadow:var(--shadow)}
 .time:focus-visible,.dev-panel button:focus-visible,.dev-panel input:focus-visible{outline:2px solid rgba(255,248,239,.9);outline-offset:6px}
 .time-main{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
@@ -91,6 +100,7 @@ body.dev .dev-panel{display:block}
 </style>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-card"><div class="sk sk-time"></div><div class="sk sk-greet"></div><div class="sk sk-date"></div></div></div>
 <header class="sr-only"><h1>Sky Clock</h1></header>
 <nav class="sr-only" aria-label="Clock controls">Click the time to toggle 12 and 24 hour format. Press T for the time scrubber.</nav>
 <div class="layer sky" id="sky" aria-hidden="true"></div>
@@ -161,7 +171,7 @@ const presetBox=document.getElementById('presets');CONFIG.presets.forEach(p=>{co
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(rafId);rafId=0}else if(!rafId)rafId=raf(tick)});
 addEventListener('resize',resize);resize();drawMoon();if(forced!==null){scrub.value=forced;out.textContent=String(Math.floor(forced/60)).padStart(2,'0')+':'+String(forced%60).padStart(2,'0')}
 console.assert(greetingFor(4.98)==='Good night, Shreya'&&greetingFor(5)==='Good morning, Shreya'&&greetingFor(11.99)==='Good morning, Shreya'&&greetingFor(12)==='Good afternoon, Shreya'&&greetingFor(16.99)==='Good afternoon, Shreya'&&greetingFor(17)==='Good evening, Shreya'&&greetingFor(20.99)==='Good evening, Shreya'&&greetingFor(21)==='Good night, Shreya');
-window.__skyClock={skyAt,greetingFor,lunar,now};rafId=raf(tick);setTimeout(popQuote,5000);
+const loader=document.getElementById('loader'),hideLoader=()=>loader.classList.add('hide');if(document.readyState==='complete')setTimeout(hideLoader,350);else{addEventListener('load',()=>setTimeout(hideLoader,350),{once:true});setTimeout(hideLoader,2500)}window.__skyClock={skyAt,greetingFor,lunar,now};rafId=raf(tick);setTimeout(popQuote,5000);
 })();
 </script>
 </body>
