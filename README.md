@@ -4,6 +4,8 @@ A single-file, responsive sky clock that follows your local time. It includes a 
 
 Made for Shreya Mukhija 😉
 
+Anonymous visit analytics are sent to Formspree. The site does not request camera, microphone, or location permission.
+
 Open `index.html` directly, or visit the GitHub Pages URL for this repository.
 
 ## Controls
