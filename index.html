@@ -20,13 +20,13 @@ body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:v
 .layer{position:fixed;inset:0;pointer-events:none}
 .sky{z-index:0;background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-mid) 42%,var(--sky-mid) 64%,var(--sky-horizon) 100%)}
 .glow{z-index:2;background:radial-gradient(ellipse at 50% 112%,var(--glow-a) 0%,transparent 56%),radial-gradient(ellipse at 18% -8%,var(--glow-b) 0%,transparent 46%);filter:blur(18px)}
-.aurora{z-index:3;opacity:.22;mix-blend-mode:screen;filter:blur(28px);animation:auroraDrift 180s ease-in-out infinite alternate}
-.aurora::before,.aurora::after{content:"";position:absolute;inset:-30%}
-.aurora::before{background:radial-gradient(ellipse at 6% 22%,rgba(92,255,204,.5) 0%,transparent 42%),radial-gradient(ellipse at 94% 72%,rgba(150,120,255,.42) 0%,transparent 40%);animation:auroraSide 210s ease-in-out infinite alternate}
-.aurora::after{background:radial-gradient(ellipse at 50% -6%,rgba(120,190,255,.35) 0%,transparent 38%),radial-gradient(ellipse at 52% 108%,rgba(255,150,190,.3) 0%,transparent 36%);animation:auroraBand 240s ease-in-out infinite alternate}
-@keyframes auroraDrift{to{transform:translate3d(4%,-2%,0) rotate(2deg)}}
-@keyframes auroraSide{to{transform:translate3d(-6%,8%,0) scale(1.08)}}
-@keyframes auroraBand{to{transform:translate3d(5%,-5%,0) scale(1.06)}}
+.aurora{z-index:14;opacity:.46;mix-blend-mode:screen;filter:blur(24px);animation:auroraDrift 180s ease-in-out infinite alternate}
+.aurora::before,.aurora::after{content:"";position:absolute;inset:-24%}
+.aurora::before{background:radial-gradient(ellipse 38% 62% at 4% 28%,rgba(70,255,205,.56) 0%,transparent 66%),radial-gradient(ellipse 36% 60% at 96% 64%,rgba(165,125,255,.5) 0%,transparent 66%);animation:auroraSide 210s ease-in-out infinite alternate}
+.aurora::after{background:radial-gradient(ellipse 80% 30% at 50% -8%,rgba(125,210,255,.46) 0%,transparent 70%),radial-gradient(ellipse 92% 34% at 50% 110%,rgba(255,135,190,.4) 0%,transparent 70%);animation:auroraBand 240s ease-in-out infinite alternate}
+@keyframes auroraDrift{to{transform:translate3d(5%,-3%,0) rotate(3deg)}}
+@keyframes auroraSide{to{transform:translate3d(-8%,10%,0) scale(1.1)}}
+@keyframes auroraBand{to{transform:translate3d(6%,-6%,0) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.aurora,.aurora::before,.aurora::after{animation:none}}
 .grain{z-index:12;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .milkyway{z-index:13;opacity:.06;background:linear-gradient(118deg,transparent 32%,rgba(190,205,255,.9) 47%,rgba(255,220,190,.5) 53%,transparent 68%);filter:blur(38px);transform:rotate(-8deg) scale(1.3)}
